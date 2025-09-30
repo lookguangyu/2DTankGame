@@ -17,8 +17,8 @@ export class MainMenu extends Scene
     create ()
     {
         const uiConfig: UILayoutConfig = {
-            baseWidth: 1024,
-            baseHeight: 768,
+            baseWidth: 512,
+            baseHeight: 416,
             scalingMode: 'fit',
             responsive: true,
             elements: {
@@ -31,30 +31,30 @@ export class MainMenu extends Scene
                 },
                 title: {
                     type: 'text',
-                    text: 'PLATFORM ADVENTURE',
-                    position: { x: '50%', y: '35%' },
+                    text: 'TANK BATTLE',
+                    position: { x: '50%', y: '30%' },
                     origin: { x: 0.5, y: 0.5 },
                     style: {
                         fontFamily: 'Arial Black',
                         fontSize: '48px',
                         color: '#ffffff',
                         stroke: '#000000',
-                        strokeThickness: 8,
+                        strokeThickness: 6,
                         align: 'center'
                     },
                     depth: 2
                 },
                 subtitle: {
                     type: 'text',
-                    text: '🎮 A Challenging Platformer Game 🎮',
-                    position: { x: '50%', y: '45%' },
+                    text: 'Classic Battle City Game',
+                    position: { x: '50%', y: '42%' },
                     origin: { x: 0.5, y: 0.5 },
                     style: {
                         fontFamily: 'Arial',
-                        fontSize: '24px',
+                        fontSize: '20px',
                         color: '#FFD700',
                         stroke: '#000000',
-                        strokeThickness: 4,
+                        strokeThickness: 3,
                         align: 'center'
                     },
                     depth: 2
@@ -69,7 +69,7 @@ export class MainMenu extends Scene
                         fontSize: '32px',
                         color: '#ffffff',
                         stroke: '#000000',
-                        strokeThickness: 6
+                        strokeThickness: 5
                     },
                     onClick: () => this.startGame(),
                     hoverScale: 1.1,
@@ -79,11 +79,11 @@ export class MainMenu extends Scene
                 instructions: {
                     type: 'text',
                     text: 'Click PLAY or press any key to start',
-                    position: { x: '50%', y: '75%' },
+                    position: { x: '50%', y: '78%' },
                     origin: { x: 0.5, y: 0.5 },
                     style: {
                         fontFamily: 'Arial',
-                        fontSize: '18px',
+                        fontSize: '16px',
                         color: '#cccccc',
                         align: 'center'
                     },
@@ -100,8 +100,8 @@ export class MainMenu extends Scene
         if (background) {
             const screenSize = this.uiManager.getScreenSize();
             const bgScale = Math.max(
-                screenSize.width / 1024,
-                screenSize.height / 768
+                screenSize.width / 512,
+                screenSize.height / 416
             );
             background.setScale(bgScale);
         }
@@ -159,13 +159,12 @@ export class MainMenu extends Scene
         // Emit scene change event
         eventBus.emit(GameEvent.SCENE_CHANGE, {
             from: 'MainMenu',
-            to: 'Game'
+            to: 'TankBattle'
         });
-        
-        // Re-add and start a fresh Game scene
-        this.scene.add('Game', Game, false);
-        this.scene.start('Game');
-        
+
+        // Start Tank Battle scene with 1 player mode
+        this.scene.start('TankBattle', { playerNum: 1, level: 1 });
+
         // Clean up UI
         this.uiManager.destroy();
     }

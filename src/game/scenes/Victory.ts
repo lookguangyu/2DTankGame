@@ -461,14 +461,18 @@ export class Victory extends Scene {
         // Emit scene change event
         eventBus.emit(GameEvent.SCENE_CHANGE, {
             from: 'Victory',
-            to: 'Game'
+            to: 'TankBattle'
         });
-        
-        // Re-add and start a fresh Game scene
-        this.scene.add('Game', Game, false);
-        this.scene.start('Game');
+
+        // Get data passed from previous scene
+        const data = this.scene.settings.data as any;
+        const nextLevel = (data?.level || 1) + 1;
+        const level = nextLevel > 15 ? 1 : nextLevel; // Loop back to level 1 after level 15
+
+        // Start next Tank Battle level
+        this.scene.start('TankBattle', { playerNum: 1, level });
         this.scene.stop('Victory');
-        
+
         // Clean up UI
         this.uiManager.destroy();
     }

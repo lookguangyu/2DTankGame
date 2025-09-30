@@ -3,6 +3,7 @@ import { GameOver } from './scenes/GameOver';
 // import { Game as MainGame } from './scenes/Game';
 import { MainMenu } from './scenes/MainMenu';
 import { Victory } from './scenes/Victory';
+import { TankBattle } from './scenes/TankBattle';
 import { AUTO, Game } from 'phaser';
 import { Preloader } from './scenes/Preloader';
 import { BGMPlayer } from './managers/BGMPlayer';
@@ -11,27 +12,33 @@ import { BGMPlayer } from './managers/BGMPlayer';
 //  https://docs.phaser.io/api-documentation/typedef/types-core#gameconfig
 const config: Phaser.Types.Core.GameConfig = {
     type: AUTO,
-    width: window.innerWidth,
-    height: window.innerHeight,
+    width: 512,  // 416 (game area) + 96 (score panel)
+    height: 416,
     parent: 'game-container',
-    backgroundColor: '#028af8',
+    backgroundColor: '#000000',
+    render: {
+        antialias: true,
+        pixelArt: false,
+        roundPixels: false
+    },
     scale: {
-        mode: Phaser.Scale.RESIZE,
+        mode: Phaser.Scale.FIT,
         autoCenter: Phaser.Scale.CENTER_BOTH,
-        width: '100%',
-        height: '100%'
+        width: 512,
+        height: 416
     },
     scene: [
         Boot,
         Preloader,
         MainMenu,
+        TankBattle,
         GameOver,
         Victory
     ],
     physics: {
         default: "arcade",
         arcade: {
-            gravity: {x: 0, y: 600},
+            gravity: {x: 0, y: 0},
             debug: false
         }
     }

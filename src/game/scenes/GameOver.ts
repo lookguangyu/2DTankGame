@@ -235,14 +235,13 @@ export class GameOver extends Scene
         // Emit scene change event
         eventBus.emit(GameEvent.SCENE_CHANGE, {
             from: 'GameOver',
-            to: 'Game'
+            to: 'TankBattle'
         });
-        
-        // Re-add and start a fresh Game scene
-        this.scene.add('Game', Game, false);
-        this.scene.start('Game');
+
+        // Restart Tank Battle scene
+        this.scene.start('TankBattle', { playerNum: 1, level: 1 });
         this.scene.stop('GameOver');
-        
+
         // Clean up UI
         this.uiManager.destroy();
     }

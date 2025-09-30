@@ -58,8 +58,74 @@ export class Preloader extends Scene
         // Preload all sound effects
         console.log('[Preloader] Preloading sound effects...');
         this.soundEffectPlayer.preloadSounds();
-        
 
+        // Load tank battle assets
+        this.loadTankAssets();
+    }
+
+    private loadTankAssets() {
+        // Load tank sprites
+        this.load.spritesheet('player1', 'assets/tank/player1.png', {
+            frameWidth: 32,
+            frameHeight: 32
+        });
+        this.load.spritesheet('player2', 'assets/tank/player2.png', {
+            frameWidth: 32,
+            frameHeight: 32
+        });
+        this.load.spritesheet('enemy', 'assets/tank/enemy.png', {
+            frameWidth: 32,
+            frameHeight: 32
+        });
+
+        // Load bullet
+        this.load.image('bullet', 'assets/tank/bullet.png');
+
+        // Load effects
+        // explode: 99x25 image with 3 frames (33x25 each)
+        this.load.spritesheet('explode', 'assets/tank/explode.png', {
+            frameWidth: 33,
+            frameHeight: 25
+        });
+        // bore: 128x32 image with 4 frames (32x32 each)
+        this.load.spritesheet('bore', 'assets/tank/bore.png', {
+            frameWidth: 32,
+            frameHeight: 32
+        });
+        // shield: 32x64 image with 2 frames (32x32 each)
+        this.load.spritesheet('shield', 'assets/tank/shield.png', {
+            frameWidth: 32,
+            frameHeight: 32
+        });
+
+        // Load map tiles
+        this.load.image('brick', 'assets/tank/brick.jpg');
+        this.load.image('iron', 'assets/tank/iron.jpg');
+        this.load.image('grass', 'assets/tank/grass.jpg');
+        this.load.image('waterv', 'assets/tank/waterv.jpg');
+        this.load.image('waterh', 'assets/tank/waterh.jpg');
+        this.load.image('nest', 'assets/tank/nest.jpg');
+        this.load.image('nest_dead', 'assets/tank/nest_dead.jpg');
+
+        // Load bonus items
+        // bouns: 192x30 image with 6 frames (32x30 each)
+        this.load.spritesheet('bouns', 'assets/tank/bouns.jpg', {
+            frameWidth: 32,
+            frameHeight: 30
+        });
+
+        // Load UI elements
+        this.load.image('tank_logo', 'assets/tank/logo.jpg');
+        this.load.image('flag', 'assets/tank/flag.png');
+        this.load.image('player1Logo', 'assets/tank/player1Logo.png');
+        this.load.image('player2Logo', 'assets/tank/player2Logo.png');
+        this.load.image('playerScoreTank', 'assets/tank/playerScoreTank.png');
+        this.load.image('enemyScoreTank', 'assets/tank/enemyScoreTank.png');
+
+        // Load level data (15 levels)
+        for (let i = 1; i <= 15; i++) {
+            this.load.json(`level${i}`, `assets/tank/levels/level${i}.json`);
+        }
     }
 
     private loadAllAssets() {
