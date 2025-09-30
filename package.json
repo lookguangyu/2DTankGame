@@ -1,6 +1,6 @@
 {
-    "name": "2dtank-game",
-    "description": "A 2D Tank Battle Game built with Phaser 3 and TypeScript",
+    "name": "2dtank-battle-game",
+    "description": "A classic 2D Tank Battle Game built with Phaser 3 and TypeScript",
     "version": "1.0.0",
     "repository": {
         "type": "git",
@@ -27,4 +27,4 @@
         "phaser": "^3.90.0",
         "terser": "^5.39.0"
     }
- }
+}
